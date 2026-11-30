@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mawaed – Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Montserrat:wght@400;600;700;800&family=Nunito:ital,wght@1,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f6fb;--card:#fff;--tx:#0e2a47;--mu:#5a7085;--pr:#107aca;--pr2:#e5f2fc;--bd:#d6e3ef;--bad:#c62828;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1a2b;--card:#12263a;--tx:#eaf3fb;--mu:#9fb6c9;--pr:#4aa8f0;--pr2:#16385a;--bd:#244560;--bad:#ff8a80}}
+:root[data-theme="dark"]{--bg:#0a1a2b;--card:#12263a;--tx:#eaf3fb;--mu:#9fb6c9;--pr:#4aa8f0;--pr2:#16385a;--bd:#244560;--bad:#ff8a80}
+*{box-sizing:border-box}
+html{font-size:20px}html.big{font-size:25px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Montserrat,Cairo,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.55}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;background:var(--card);border-bottom:1px solid var(--bd)}
+.top b{font-size:1.1rem;color:var(--pr)}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 110px}
+h2{font-size:1.1rem;margin:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+.btn{display:block;width:100%;min-height:58px;background:var(--pr);color:#fff;border:0;border-radius:16px;padding:12px 16px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:12px}
+.btn.s{background:var(--card);color:var(--pr);border:2px solid var(--pr)}
+.btn.sm{display:inline-block;width:auto;min-height:44px;margin:0;padding:8px 14px;font-size:.85rem}
+.btn.x{background:none;color:var(--bad);border:2px solid var(--bd)}
+.chip{min-height:46px;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:8px 16px;font-size:.9rem;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.chip:disabled{opacity:.4;text-decoration:line-through}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+input,select,textarea{width:100%;min-height:54px;padding:10px 12px;border:2px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);font-size:1rem;font-family:inherit;margin-bottom:10px}
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:4px}
+.mu{color:var(--mu);font-size:.85rem}
+.note{background:var(--pr2);border-radius:12px;padding:8px 12px;font-size:.8rem;margin-bottom:12px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}
+.li:last-child{border:0}
+.back{margin-bottom:10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:2px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;min-height:68px;border:0;background:none;color:var(--mu);font-size:.65rem;cursor:pointer;font-family:inherit;padding:6px 0}
+nav button.on{color:var(--pr);font-weight:700;background:var(--pr2)}
+nav i{display:block;font-style:normal;font-size:1.4rem}
+.top select{width:auto;min-height:44px;margin:0;padding:4px 8px;font-size:.8rem}
+.top .chip{min-height:44px;padding:4px 12px}
+.lg{display:flex;align-items:center;gap:8px;color:var(--pr);font-weight:800;font-size:1.15rem}
+.hero{background:linear-gradient(135deg,#107aca,#0b2e4f);color:#fff;border-radius:20px;padding:16px 18px;display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.hero p{margin:0;font-size:1.05rem;font-weight:700;flex:1}.hero svg{flex:none;width:92px;height:92px}
+.sb{display:flex;align-items:center;gap:10px;width:100%;min-height:62px;background:var(--card);color:var(--mu);border:2px solid var(--pr);border-radius:16px;padding:0 16px;font-size:1rem;font-weight:600;cursor:pointer;font-family:inherit;margin-bottom:14px}.sb svg{color:var(--pr)}
+.ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--pr2);color:var(--pr);display:flex;align-items:center;justify-content:center}.ico.lgi{width:56px;height:56px;border-radius:50%}
+.rw{display:flex;align-items:center;gap:12px;width:100%;min-height:70px;background:none;border:0;border-bottom:1px solid var(--bd);padding:8px 4px;color:var(--tx);font-size:1rem;font-weight:600;font-family:inherit;cursor:pointer;text-align:start}.rw:last-child{border:0}.rw .l{flex:1}.chv{color:var(--mu);display:flex}
+html[dir=rtl] .chv svg{transform:scaleX(-1)}
+.pl{padding:2px 12px}
+.dr{display:flex;gap:12px;align-items:center}.dr>div:last-child{flex:1}
+nav i svg{width:26px;height:26px}nav i{display:flex;justify-content:center}
+.top{box-shadow:0 1px 6px rgba(16,122,202,.12)}
+.top{background:#0b78c9;border:0;box-shadow:none}.lg{color:#fff;font-size:1.3rem;letter-spacing:.3px}
+.hero{display:block;position:relative;overflow:hidden;text-align:center;margin:-14px -14px 0;padding:26px 18px 86px;border-radius:0 0 40px 40px;background:#0b78c9}
+.hero p{position:relative;z-index:1;font-size:1.9rem;font-weight:800;line-height:1.3;margin:18px 0 0;color:#fff}
+.bl{position:absolute;inset-inline-end:0;bottom:0;width:62%;height:auto}
+.hero .sb{position:relative;z-index:1;background:#fff;color:#0b78c9;border:0;border-radius:999px;width:auto;min-width:220px;margin:22px auto 0;justify-content:center;font-weight:800;text-transform:uppercase}
+.promo{display:flex;gap:12px;background:#d3e8fa;color:#0e2a47;border-radius:16px;margin:-52px 0 18px;position:relative;z-index:2;overflow:hidden;box-shadow:0 4px 16px rgba(16,122,202,.2)}
+.promo p{margin:0;padding:16px;flex:1;font-size:.95rem}.ph{width:110px;flex:none;display:block}
+.pg{background:#0b78c9;color:#fff;margin:-14px -14px 0;padding:4px 18px 16px}.pg h1{margin:0;font-size:1.5rem}
+.tabs{display:flex;background:var(--card);margin:0 -14px 14px}.tabs button{flex:1;min-height:56px;border:0;border-bottom:3px solid transparent;background:none;color:var(--tx);font-weight:700;font-size:.95rem;font-family:inherit;cursor:pointer}.tabs button.on{color:var(--pr);border-color:var(--pr)}
+.empty{text-align:center;padding:30px 10px}.empty svg{width:130px;height:130px}.empty h2{font-size:1.3rem;margin:6px 0}.empty p{color:var(--mu);margin:0 0 18px}
+.btn svg{vertical-align:middle;margin-inline-end:8px}.btn.s svg{margin-inline-end:6px}
+.pg2 h1{font-size:1.7rem;margin:6px 0 4px}.sp{display:flex;justify-content:space-between;color:var(--mu);font-weight:700;margin:18px 0 10px}.sp a{color:var(--pr)}
+.rc{display:flex;gap:12px;background:var(--card);border-radius:18px;padding:14px;box-shadow:0 4px 16px rgba(16,122,202,.15);margin-bottom:10px}.rimg{width:72px;height:72px;flex:none}
+.ico{width:54px;height:54px;border-radius:46% 54% 50% 50%}.ico svg{width:28px;height:28px}.ico.lgi{width:58px;height:58px}
+nav button.on{background:var(--card);box-shadow:inset 0 3px 0 var(--pr)}nav button.on svg path{fill:currentColor;fill-opacity:.2}
+.lg{direction:ltr;gap:3px;align-items:flex-start}
+.wm{font-family:Nunito,Montserrat,sans-serif;font-style:italic;font-weight:800;font-size:1.8rem;letter-spacing:-.4px;line-height:1.1;color:#fff}
+</style>
+</head>
+<body>
+<div class="top"><span class="lg"><span class="wm">Mawaed</span><svg viewBox="0 0 12 12" width="11" height="11"><path d="M4.5 0h3v4.5H12v3H7.5V12h-3V7.5H0v-3h4.5z" fill="#7fd4ff"/></svg></span><div class="row" style="margin:0"><select id="lg" onchange="setL(this.value)"><option value="ar">العربية</option><option value="en">English</option><option value="tr">Türkçe</option></select><button class="chip" id="bg" onclick="togBig()">A+</button></div></div>
+<div class="wrap"><div id="app"></div><div class="note" id="demo"></div></div>
+<nav id="nav"></nav>
+<script>
+var T={
+ar:{tag:"من أجل حياة أكثر صحة",tip:"صداع عادي أم شقيقة؟ اعرف مدى تأثيره على يومك…",hist:"السجل",emptyT:"لا يوجد موعد قادم",emptyD:"خذ صحتك بيدك. احجز موعدك القادم بسهولة عبر تطبيق مواعيد.",rem:"التذكيرات",seeAll:"عرض الكل",remT:"حان وقت فحص الأسنان",remD:"يُنصح به مرتين في السنة",prof:"الملف الصحي",home:"الرئيسية",appts:"المواعيد",health:"الصحة",msgs:"الرسائل",acct:"الحساب",demo:"نسخة تجريبية ببيانات وهمية.",search:"ابحث",searchPh:"طبيب، اختصاص، مشفى...",myFac:"مرافقي الصحية السابقة",areDoc:"هل أنت طبيب؟",docInfo:"يمكن للأطباء والمشافي تسجيل عيادتهم هنا. في النسخة الحقيقية يظهر نموذج تسجيل.",up:"المواعيد القادمة",past:"المواعيد السابقة",book:"احجز موعداً",none:"لا يوجد",back:"رجوع",day:"اختر اليوم",time:"اختر الوقت",ok:"تأكيد الحجز",free:"متاح",full:"محجوز",all:"الكل",cancel:"إلغاء",add:"إضافة",save:"حفظ",del:"حذف",
+docs:"الوثائق",status:"الوضع الصحي",meds:"الأدوية",allg:"الحساسية",life:"نمط الحياة",fam:"أمراض في العائلة",ops:"العمليات",vacc:"اللقاحات",body:"قياسات الجسم",
+smoke:"التدخين",alc:"الكحول",act:"النشاط البدني",job:"المهنة",ht:"الطول (سم)",wt:"الوزن (كغ)",o_no:"لا",o_yes:"نعم",o_rare:"نادراً",o_week:"أسبوعياً",o_day:"يومياً",o_never:"أبداً",o_less:"أقل من مرة بالأسبوع",o_one:"مرة بالأسبوع",o_23:"2-3 مرات بالأسبوع",o_5:"5 مرات بالأسبوع",
+addPh:"اكتب هنا...",docPh:"اسم الوثيقة",from:"إلى",who:"لأجل",me:"أنا",child:"ابني / ابنتي",why:"السبب",r1:"طلب موعد جديد",r2:"سؤال عن موعد قائم",r3:"طلب وثيقة",r4:"إرسال وثيقة",r5:"إبلاغ عن وضعي الصحي",r6:"سبب آخر",msg:"رسالتك",send:"إرسال",sent:"الرسائل المرسلة",name:"الاسم",addr:"العنوان",phone:"الهاتف",pay:"الدفع",
+cardio:"قلبية",peds:"أطفال",ortho:"عظمية",derm:"جلدية",gyn:"نسائية",eye:"عيون"},
+en:{tag:"For a healthier life",tip:"Migraine or just a headache? How much does it affect your day…",hist:"History",emptyT:"No upcoming appointment",emptyD:"Take your health in your hands. Book your next appointment easily with Mawaed.",rem:"Reminders",seeAll:"See all",remT:"Time for your dental check",remD:"Recommended twice a year",prof:"Health profile",home:"Home",appts:"Appointments",health:"Health",msgs:"Messages",acct:"Account",demo:"Demo version with fictional data.",search:"Search",searchPh:"Doctor, specialty, clinic...",myFac:"My previous health facilities",areDoc:"Are you a doctor?",docInfo:"Doctors and hospitals can register their practice here. A sign-up form would appear in the real version.",up:"Upcoming",past:"Past",book:"Book appointment",none:"Nothing here",back:"Back",day:"Choose a day",time:"Choose a time",ok:"Confirm booking",free:"free",full:"booked",all:"All",cancel:"Cancel",add:"Add",save:"Save",del:"Delete",
+docs:"Documents",status:"Health condition",meds:"Medications",allg:"Allergies",life:"Lifestyle",fam:"Family illnesses",ops:"Operations",vacc:"Vaccinations",body:"Body measurements",
+smoke:"Smoking",alc:"Alcohol",act:"Physical activity",job:"Occupation",ht:"Height (cm)",wt:"Weight (kg)",o_no:"No",o_yes:"Yes",o_rare:"Rarely",o_week:"Weekly",o_day:"Daily",o_never:"Never",o_less:"Less than once a week",o_one:"Once a week",o_23:"2-3 times a week",o_5:"5 times a week",
+addPh:"Type here...",docPh:"Document name",from:"To",who:"For",me:"Me",child:"My child",why:"Reason",r1:"Request new appointment",r2:"Question about an appointment",r3:"Request a document",r4:"Send a document",r5:"Share my health status",r6:"Other reason",msg:"Your message",send:"Send",sent:"Sent messages",name:"Name",addr:"Address",phone:"Phone",pay:"Payment",
+cardio:"Cardiology",peds:"Pediatrics",ortho:"Orthopedics",derm:"Dermatology",gyn:"Gynecology",eye:"Eye care"},
+tr:{tag:"Daha sağlıklı bir yaşam için",tip:"Migren mi sadece baş ağrısı mı? Gününüzü ne kadar etkiliyor…",hist:"Geçmiş",emptyT:"Yaklaşan randevu yok",emptyD:"Sağlığınızı elinize alın. Bir sonraki randevunuzu Mawaed ile kolayca alın.",rem:"Hatırlatmalar",seeAll:"Tümünü gör",remT:"Diş kontrolünüz zamanı geldi",remD:"Yılda iki kez önerilir",prof:"Sağlık profili",home:"Ana sayfa",appts:"Randevular",health:"Sağlık",msgs:"Mesajlar",acct:"Hesap",demo:"Kurgusal verilerle deneme sürümü.",search:"Ara",searchPh:"Doktor, uzmanlık, hastane...",myFac:"Önceki sağlık kuruluşlarım",areDoc:"Doktor musunuz?",docInfo:"Doktorlar ve hastaneler muayenehanelerini buradan kaydedebilir. Gerçek sürümde kayıt formu açılır.",up:"Gelecek",past:"Geçmiş",book:"Randevu al",none:"Kayıt yok",back:"Geri",day:"Gün seçin",time:"Saat seçin",ok:"Randevuyu onayla",free:"boş",full:"dolu",all:"Hepsi",cancel:"İptal",add:"Ekle",save:"Kaydet",del:"Sil",
+docs:"Belgeler",status:"Sağlık durumu",meds:"İlaçlar",allg:"Alerjiler",life:"Yaşam tarzı",fam:"Ailedeki hastalıklar",ops:"Ameliyatlar",vacc:"Aşılar",body:"Vücut ölçüleri",
+smoke:"Sigara",alc:"Alkol",act:"Fiziksel aktivite",job:"Meslek",ht:"Boy (cm)",wt:"Kilo (kg)",o_no:"Hayır",o_yes:"Evet",o_rare:"Nadiren",o_week:"Haftalık",o_day:"Günlük",o_never:"Hiç",o_less:"Haftada birden az",o_one:"Haftada bir",o_23:"Haftada 2-3",o_5:"Haftada 5",
+addPh:"Buraya yazın...",docPh:"Belge adı",from:"Kime",who:"Kimin için",me:"Ben",child:"Çocuğum",why:"Sebep",r1:"Yeni randevu talebi",r2:"Mevcut randevu hakkında soru",r3:"Belge talep et",r4:"Belge gönder",r5:"Sağlık durumumu bildir",r6:"Diğer sebep",msg:"Mesajınız",send:"Gönder",sent:"Gönderilenler",name:"Ad",addr:"Adres",phone:"Telefon",pay:"Ödeme",
+cardio:"Kardiyoloji",peds:"Çocuk",ortho:"Ortopedi",derm:"Cildiye",gyn:"Kadın doğum",eye:"Göz"}};
+var FAC=[["مشفى الشام التخصصي","Al-Sham Specialist Hospital"],["مركز الأمل الطبي","Al-Amal Medical Center"],["مشفى الياسمين","Jasmine Hospital"]];
+var DOCS=[{id:1,n:["د. سامر الحلبي","Dr. Samer Halabi"],s:"cardio",f:0},{id:2,n:["د. ليلى منصور","Dr. Layla Mansour"],s:"peds",f:1},{id:3,n:["د. وسيم العمر","Dr. Wassim Omar"],s:"ortho",f:0},{id:4,n:["د. رنا خياط","Dr. Rana Khayat"],s:"derm",f:1},{id:5,n:["د. هالة يوسف","Dr. Hala Yousef"],s:"gyn",f:2},{id:6,n:["د. كريم ناصر","Dr. Karim Nasser"],s:"eye",f:2}];
+var TIMES=["09:00","09:30","10:00","10:30","11:00","12:00","16:00","16:30","17:00"];
+var SPECS=["cardio","peds","ortho","derm","gyn","eye"];
+var LISTS=["docs","status","meds","allg","fam","ops","vacc"];
+var YN=["o_no","o_yes"],ALC=["o_no","o_rare","o_week","o_day"],ACT=["o_never","o_less","o_one","o_23","o_5"];
+var P={appts:[{doc:1,day:"2026-10-12",time:"10:00"}],h:{},acct:{},msgs:[],L:"ar",big:0};
+var S={tab:"home",v:null,spec:"",q:"",doc:null,day:null,time:null,sub:"up",hs:null,di:0,m:{}};
+try{var sv=localStorage.getItem("mawaedApp");if(sv){var o=JSON.parse(sv);for(var k in o)P[k]=o[k]}}catch(e){}
+function save(){try{localStorage.setItem("mawaedApp",JSON.stringify(P))}catch(e){}}
+var IC={home:"M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z",cal:"M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",heart:"M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z",chat:"M4 5h16v11H9l-5 4z",user:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6",search:"M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5",docs:"M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8",status:"M3 12h4l2-6 4 12 2-6h6",meds:"M10.5 3.5l10 10a4.2 4.2 0 0 1-6 6l-10-10a4.2 4.2 0 0 1 6-6zM8 8l8 8",allg:"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 8v5M12 16v.5",life:"M5 19c0-8 5-14 15-14 0 10-6 15-14 15M5 19c3-5 6-8 10-10",fam:"M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M17 5a3 3 0 0 1 0 6M19 15c2 .7 3 2.2 3 4.5",ops:"M9 3h6v6h6v6h-6v6H9v-6H3V9h6z",vacc:"M18 2l4 4M20 4l-3 3M17 7L7 17l-3 1 1-3L15 5M10 12l2 2M3 21l3-3",body:"M12 3a4 4 0 0 1 4 4v1H8V7a4 4 0 0 1 4-4zM5 8h14l1 13H4z",hosp:"M4 21V4h12v17M16 9h4v12M8 8h4M8 12h4M8 16h4",chev:"M9 6l6 6-6 6"};
+function ic(n){return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+IC[n]+'"/></svg>'}
+var HERO='<svg class="bl" viewBox="0 0 200 120"><path d="M0 120C40 112 70 50 130 40c40-7 70 10 70 10v70z" fill="#00b4ff"/><circle cx="182" cy="22" r="20" fill="#ffc83d"/><path d="M120 120c10-25 40-35 80-30v30z" fill="#06264a"/></svg>';
+var PHOTO='<svg class="ph" viewBox="0 0 100 120"><rect width="100" height="120" fill="#7a4a2c"/><ellipse cx="50" cy="58" rx="26" ry="32" fill="#e3b08f"/><path d="M22 52c0-30 18-38 30-38s28 10 26 40c-6-14-16-20-28-20s-22 6-28 18z" fill="#3a2314"/><g stroke="#7a4a2c" stroke-width="5" opacity=".35"><path d="M20 30l60 40M20 55l60 40M20 80l60 40"/></g><path d="M25 120c4-22 14-28 25-28s21 6 25 28z" fill="#c9876a"/></svg>';
+var CAL='<svg viewBox="0 0 100 100"><path d="M18 52c0-24 18-38 38-36 20 2 30 20 26 40S58 90 38 82 18 70 18 52z" fill="#d6ebfb"/><rect x="28" y="30" width="46" height="42" rx="6" fill="#fff" stroke="#9fcdf0"/><rect x="28" y="30" width="46" height="12" rx="6" fill="#8ec5f2"/><g fill="#8ec5f2"><rect x="36" y="48" width="8" height="6" rx="2"/><rect x="48" y="48" width="8" height="6" rx="2"/><rect x="60" y="48" width="8" height="6" rx="2"/><rect x="36" y="58" width="8" height="6" rx="2"/><rect x="48" y="58" width="8" height="6" rx="2" fill="#107aca"/></g></svg>';
+var TOOTH='<svg class="rimg" viewBox="0 0 80 80"><rect width="80" height="80" rx="14" fill="#cfe6fa"/><path d="M26 22c8-4 12 2 14 2s6-6 14-2c8 4 6 18 2 26-3 7-4 16-8 16s-4-10-8-10-4 10-8 10-5-9-8-16c-4-8-6-22 2-26z" fill="#fff" stroke="#107aca" stroke-width="2.5"/></svg>';
+var COL={docs:"#107aca",status:"#d6336c",meds:"#e8505b",allg:"#f08c00",life:"#2f9e44",fam:"#7048e8",ops:"#e03131",vacc:"#1c7ed6",body:"#0c8599"};
+function t(k){return (T[P.L]&&T[P.L][k])||T.en[k]||k}
+function nm(a){return P.L==="ar"?a[0]:a[1]}
+function esc(x){return String(x==null?"":x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function dd(k){return new Date(k+"T12:00:00").toLocaleDateString(P.L,{weekday:"short",day:"numeric",month:"numeric"})}
+function days(){var a=[],d=Date.now();for(var i=1;i<=7;i++){var x=new Date(d+i*864e5);a.push({k:x.toISOString().slice(0,10),w:x.getDay()})}return a}
+function taken(d,k,tm){var h=0,s=d.id+k+tm;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%97;return h%3===0||P.appts.some(function(a){return a.doc===d.id&&a.day===k&&a.time===tm})}
+function nfree(d,k,w){return w===5?0:TIMES.filter(function(x){return !taken(d,k,x)}).length}
+function gd(id){return DOCS.filter(function(x){return x.id===id})[0]}
+function setL(v){P.L=v;save();render()}
+function togBig(){P.big=P.big?0:1;save();render()}
+function go(tab){S.tab=tab;S.v=null;S.hs=null;S.doc=null;S.day=null;S.time=null;render()}
+function startSearch(){S.tab="home";S.v="search";S.doc=null;render()}
+function render(){
+var L=P.L;document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";document.documentElement.className=P.big?"big":"";
+document.getElementById("lg").value=L;document.getElementById("demo").textContent=t("demo");
+var h="",a=document.getElementById("app");
+if(S.tab==="appts"&&!S.v){
+ h+='<div class="pg"><h1>'+t("appts")+'</h1></div><div class="tabs"><button class="'+(S.sub==="up"?"on":"")+'" onclick="S.sub=\'up\';render()">'+t("up")+'</button><button class="'+(S.sub==="past"?"on":"")+'" onclick="S.sub=\'past\';render()">'+t("past")+'</button></div>';
+ var today=new Date().toISOString().slice(0,10),l=P.appts.map(function(p,i){p.i=i;return p}).filter(function(p){return S.sub==="up"?p.day>today:p.day<=today});
+ if(!l.length)h+=(S.sub==="up"?'<div class="empty">'+CAL+'<h2>'+t("emptyT")+'</h2><p>'+t("emptyD")+'</p><button class="btn" onclick="startSearch()">'+ic("search")+t("book")+'</button></div>':'<div class="card mu">'+t("none")+'</div>');
+ l.forEach(function(p){var d=gd(p.doc);h+='<div class="card dr"><span class="ico lgi">'+ic("cal")+'</span><div><b>'+nm(d.n)+'</b><div class="mu">'+t(d.s)+' · '+nm(FAC[d.f])+'</div><div>'+dd(p.day)+' · '+p.time+'</div>'+(S.sub==="up"?'<button class="btn x sm" onclick="P.appts.splice('+p.i+',1);save();render()">'+t("cancel")+'</button>':'')+'</div></div>'});
+}else if(S.tab==="home"||S.v==="search"){
+ if(S.v!=="search"){
+  h+='<div class="hero">'+HERO+'<p>'+t("tag")+'</p><button class="sb" onclick="startSearch()">'+ic("search")+t("search")+'</button></div><div class="promo"><p>'+t("tip")+'</p>'+PHOTO+'</div><h2>'+t("myFac")+'</h2><div class="mu" style="margin-bottom:8px;font-weight:700">'+t("hist")+'</div>';
+  var seen={};P.appts.forEach(function(p){var f=gd(p.doc).f;if(!seen[f]){seen[f]=1;h+='<div class="card dr"><span class="ico">'+ic("hosp")+'</span><div><b>'+nm(FAC[f])+'</b></div></div>'}});
+  h+='<button class="btn s" onclick="S.di=!S.di;render()">'+t("areDoc")+'</button>'+(S.di?'<div class="card">'+t("docInfo")+'</div>':'');
+ }else if(!S.doc){
+  h+='<button class="chip back" onclick="S.v=null;render()">← '+t("back")+'</button><input id="q" placeholder="'+t("searchPh")+'" value="'+esc(S.q)+'" oninput="S.q=this.value;lst()"><div class="row"><button class="chip'+(!S.spec?" on":"")+'" onclick="S.spec=\'\';render()">'+t("all")+'</button>'+SPECS.map(function(s){return '<button class="chip'+(S.spec===s?" on":"")+'" onclick="S.spec=\''+s+'\';render()">'+t(s)+'</button>'}).join("")+'</div><div id="lst"></div>';
+ }else{
+  var d=gd(S.doc);
+  h+='<button class="chip back" onclick="S.doc=null;S.day=null;S.time=null;render()">← '+t("back")+'</button><div class="card dr"><span class="ico lgi">'+ic("user")+'</span><div><b>'+nm(d.n)+'</b><div class="mu">'+t(d.s)+' · '+nm(FAC[d.f])+'</div></div></div><h2>'+t("day")+'</h2><div class="row">'+days().map(function(x){var n=nfree(d,x.k,x.w);return '<button class="chip'+(S.day===x.k?" on":"")+'" '+(n?'onclick="S.day=\''+x.k+'\';S.time=null;render()"':"disabled")+'>'+dd(x.k)+'<br><small>'+(n?n+" "+t("free"):t("full"))+'</small></button>'}).join("")+'</div>';
+  if(S.day)h+='<h2>'+t("time")+'</h2><div class="row">'+TIMES.map(function(x){var tk=taken(d,S.day,x);return '<button class="chip'+(S.time===x?" on":"")+'" '+(tk?"disabled":'onclick="S.time=\''+x+'\';render()"')+'>'+x+'</button>'}).join("")+'</div>';
+  if(S.time)h+='<button class="btn" style="margin-top:14px" onclick="P.appts.push({doc:S.doc,day:S.day,time:S.time});save();S.sub=\'up\';S.tab=\'appts\';S.v=null;S.doc=null;S.day=null;S.time=null;render()">✓ '+t("ok")+'</button>';
+ }
+}else if(S.tab==="health"){
+ if(!S.hs){h+='<div class="pg2"><h1>'+esc(P.acct.name||"Ibrahim M.")+'</h1></div><div class="sp"><span>'+t("rem")+'</span><a>'+t("seeAll")+' (2)</a></div><div class="rc">'+TOOTH+'<div><b>'+t("remT")+'</b><div class="mu">'+t("remD")+'</div></div></div><button class="btn s" onclick="startSearch()">'+ic("cal")+t("book")+'</button><div class="sp"><span>'+t("prof")+'</span></div><div class="card pl">'+LISTS.concat(["life","body"]).map(function(k){return '<button class="rw" onclick="S.hs=\''+k+'\';render()"><span class="ico" style="color:'+COL[k]+';background:color-mix(in srgb,'+COL[k]+' 14%,var(--card))">'+ic(k)+'</span><span class="l">'+t(k)+'</span><span class="chv">'+ic("chev")+'</span></button>'}).join("")+'</div>'}
+ else{
+  var k=S.hs;h+='<button class="chip back" onclick="S.hs=null;render()">← '+t("back")+'</button><h2 class="dr"><span class="ico">'+ic(k)+'</span>'+t(k)+'</h2>';
+  if(k==="life"){h+=fld("life","smoke","sel",YN)+fld("life","alc","sel",ALC)+fld("life","act","sel",ACT)+fld("life","job","txt")}
+  else if(k==="body"){h+=fld("body","ht","num")+fld("body","wt","num")}
+  else{var it=P.h[k]||[];h+='<div class="card">'+(it.length?it.map(function(x,i){return '<div class="li"><span>'+esc(x)+'</span><button class="btn x sm" onclick="P.h[\''+k+'\'].splice('+i+',1);save();render()">'+t("del")+'</button></div>'}).join(""):'<span class="mu">'+t("none")+'</span>')+'</div><input id="ai" placeholder="'+t(k==="docs"?"docPh":"addPh")+'"><button class="btn" onclick="addI(\''+k+'\')">+ '+t("add")+'</button>'}
+ }
+}else if(S.tab==="msgs"){
+ var m=S.m;
+ h+='<label>'+t("from")+'</label><select onchange="S.m.f=this.value">'+FAC.map(function(f,i){return '<option value="'+i+'"'+(m.f==i?" selected":"")+'>'+nm(f)+'</option>'}).join("")+'</select><label>'+t("who")+'</label><select onchange="S.m.w=this.value"><option value="me">'+t("me")+'</option><option value="child">'+t("child")+'</option></select><label>'+t("why")+'</label><select onchange="S.m.r=this.value">'+["r1","r2","r3","r4","r5","r6"].map(function(r){return '<option value="'+r+'">'+t(r)+'</option>'}).join("")+'</select><label>'+t("msg")+'</label><textarea id="mt" rows="3"></textarea><button class="btn" onclick="sendM()">'+t("send")+'</button>';
+ if(P.msgs.length)h+='<h2>'+t("sent")+'</h2>'+P.msgs.map(function(x){return '<div class="card"><b>'+nm(FAC[x.f])+'</b> · <span class="mu">'+t(x.w)+' · '+t(x.r)+'</span><div>'+esc(x.t)+'</div></div>'}).join("");
+}else if(S.tab==="acct"){
+ h+=["name","addr","phone","pay"].map(function(k){return '<label>'+t(k)+'</label><input value="'+esc(P.acct[k])+'" oninput="P.acct[\''+k+'\']=this.value;save()">'}).join("");
+}
+a.innerHTML=h;if(S.v==="search"&&!S.doc)lst();
+document.getElementById("nav").innerHTML=[["home","home"],["appts","cal"],["health","heart"],["msgs","chat"],["acct","user"]].map(function(x){return '<button class="'+(S.tab===x[0]?"on":"")+'" onclick="go(\''+x[0]+'\')"><i>'+ic(x[1])+'</i>'+t(x[0])+'</button>'}).join("");
+}
+function lst(){var q=S.q.trim().toLowerCase(),l=DOCS.filter(function(d){return(!S.spec||d.s===S.spec)&&(!q||(d.n.join(" ")+t(d.s)+FAC[d.f].join(" ")).toLowerCase().indexOf(q)>-1)});
+document.getElementById("lst").innerHTML=l.length?l.map(function(d){return '<div class="card dr"><span class="ico lgi">'+ic("user")+'</span><div><b>'+nm(d.n)+'</b><div class="mu">'+t(d.s)+' · '+nm(FAC[d.f])+'</div><button class="btn sm" style="margin-top:8px" onclick="S.doc='+d.id+';render()">'+t("book")+'</button></div></div>'}).join(""):'<div class="card mu">'+t("none")+'</div>'}
+function fld(g,k,type,opts){var v=(P.h[g]||{})[k]||"",s='<label>'+t(k)+'</label>';
+ if(type==="sel")s+='<select onchange="setF(\''+g+'\',\''+k+'\',this.value)"><option value=""></option>'+opts.map(function(o){return '<option value="'+o+'"'+(v===o?" selected":"")+'>'+t(o)+'</option>'}).join("")+'</select>';
+ else s+='<input '+(type==="num"?'type="number" inputmode="numeric" ':'')+'value="'+esc(v)+'" oninput="setF(\''+g+'\',\''+k+'\',this.value)">';return s}
+function setF(g,k,v){P.h[g]=P.h[g]||{};P.h[g][k]=v;save()}
+function addI(k){var el=document.getElementById("ai"),v=el.value.trim();if(!v)return;(P.h[k]=P.h[k]||[]).push(v);save();render()}
+function sendM(){var v=document.getElementById("mt").value.trim();if(!v)return;P.msgs.unshift({f:+(S.m.f||0),w:S.m.w||"me",r:S.m.r||"r1",t:v});save();render()}
+render();
+</script>
+</body>
+</html>
