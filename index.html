@@ -47,7 +47,7 @@ nav button.on{color:var(--pr);font-weight:700;box-shadow:inset 0 3px 0 var(--pr)
 <script>
 var K="mw2",R=null,tab="a",ST={},TO=null,DB,LS;
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
-var FB="",PEND=0;
+var FB="https://mawaed-demo-default-rtdb.firebaseio.com",PEND=0;
 function ld(){var d=null;try{d=JSON.parse(localStorage.getItem(K))}catch(e){}if(!d||!d.n)return{doctors:[],appts:[],pts:[],n:1};return{doctors:d.doctors||[],appts:d.appts||[],pts:d.pts||[],n:d.n}}
 function sv(){try{localStorage.setItem(K,JSON.stringify(DB))}catch(e){}LS=JSON.stringify(DB);if(FB){PEND=Date.now();fetch(FB+"/mw2.json",{method:"PUT",body:LS}).catch(function(){})}}
 function pull(){if(!FB||Date.now()-PEND<3000)return;fetch(FB+"/mw2.json").then(function(r){return r.json()}).then(function(d){if(Date.now()-PEND<3000)return;if(d&&d.n){try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}sync()}else if(d===null)sv()}).catch(function(){})}
